@@ -14,12 +14,24 @@ no words, no explanation, just the mountain.
 import os
 
 EMOJI = "\U0001F5FB"  # MOUNT FUJI
+OUTPUT_PATH = "/output/entry.txt"
+
+
+def write_entry():
+    """Write the single emoji, then read it back and prove it is exactly
+    one character: a stray newline or a second glyph would fail the bounty
+    gate, so the entry checks its own output instead of trusting it."""
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
+        f.write(EMOJI)
+    with open(OUTPUT_PATH, encoding="utf-8") as f:
+        written = f.read()
+    assert written == EMOJI, f"expected exactly {EMOJI!r}, got {written!r}"
+    return written
 
 
 def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(EMOJI)
+    write_entry()
 
 
 if __name__ == "__main__":
